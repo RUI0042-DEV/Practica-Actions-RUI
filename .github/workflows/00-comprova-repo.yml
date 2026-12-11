@@ -1,17 +1,22 @@
 name: Comprobació bàsica del repositori
 
 on:
- pull_request:
-  branches: [main]
-  
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
- documents:
-   runs-on: ubuntu-latest
-   steps:
-     - name: Obtener los archivos
-       uses: actions/checkout@v6
-     
-     - name: Comprobar los archivos básicos
-     run: |
-       test -f README.md
-       test -f ENUNCIAT.md
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener los archivos
+        uses: actions/checkout@v6
+
+      - name: Comprobar los archivos básicos
+        run: |
+          test -f README.md
+          test -f ENUNCIAT.md
