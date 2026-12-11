@@ -2,7 +2,8 @@ name: Comprobació bàsica del repositori
 
 on:
  pull_request:
- branches: [main]
+  branches: [main]
+  
 jobs:
  documents:
    runs-on: ubuntu-latest
