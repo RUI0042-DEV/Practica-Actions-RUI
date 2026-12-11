@@ -1,0 +1,16 @@
+name: Execució manual
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  missatge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar el missatge
+        run: |
+          echo "Hola des de GitHub Actions!"
+          echo "Usuari: $GITHUB_ACTOR"
+          echo "Branca: $GITHUB_REF_NAME"
