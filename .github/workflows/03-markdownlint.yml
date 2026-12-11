@@ -1,0 +1,25 @@
+name: Revisió de Markdown
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    name: Comprovar el format Markdown
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar els fitxers
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Revisar els fitxers Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25.0.0
+        with:
+          globs: '**/*.md'
