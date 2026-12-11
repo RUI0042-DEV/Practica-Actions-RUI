@@ -1,0 +1,35 @@
+name: Comprovació del README
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  comprovar-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar els fitxers
+        uses: actions/checkout@v6
+
+      - name: Comprovar el README
+        run: |
+          if [ ! -f README.md ]; then
+            echo "No s'ha trobat el fitxer README.md."
+            exit 1
+          fi
+
+          if ! grep -q '[^[:space:]]' README.md; then
+            echo "El README.md està buit."
+            exit 1
+          fi
+
+          if ! grep -Eq '^ {0,3}#[[:blank:]]+[^[:space:]#]' README.md; then
+            echo "Falta un títol principal, com ara: # Pràctica de GitHub Actions"
+            exit 1
+          fi
+
+          echo "El README.md té contingut i un títol principal."
