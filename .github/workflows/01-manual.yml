@@ -6,11 +6,12 @@ on:
 permissions: {}
 
 jobs:
-  missatge:
+  mostrar-missatge:
     runs-on: ubuntu-latest
+
     steps:
       - name: Mostrar el missatge
         run: |
           echo "Hola des de GitHub Actions!"
-          echo "Usuari: $GITHUB_ACTOR"
+          echo "Executat per: $GITHUB_ACTOR"
           echo "Branca: $GITHUB_REF_NAME"
